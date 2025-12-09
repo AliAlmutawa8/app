@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.email }}{% endblock %}
+
+{% block content %}
+<h1>Employee Details</h1>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Role:</strong> {{ employee.role }}</p>
+    <p><strong>Joined:</strong> {{ employee.created_at.strftime('%Y-%m-%d') }}</p>
+</div>
+
+<h2>Certifications ({{ employee.certifications|length }})</h2>
+{% if employee.certifications %}
+    <table>
+        <thead>
+            <tr>
+                <th>Certification</th>
+                <th>Issuer</th>
+                <th>Issue Date</th>
+                <th>Expiry Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cert in employee.certifications %}
+            <tr>
+                <td>{{ cert.name }}</td>
+                <td>{{ cert.issuer or 'N/A' }}</td>
+                <td>{{ cert.issue_date }}</td>
+                <td>{{ cert.expiry_date or 'N/A' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No certifications yet.</p>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{{ url_for('employees.list_employees') }}" class="btn btn-secondary">← Back to Employees</a>
+</div>
+{% endblock %}

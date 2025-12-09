@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Add Certification Template{% endblock %}
+
+{% block content %}
+<h1>Add Certification Template</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="name">Certification Name *</label>
+        <input type="text" name="name" id="name" placeholder="e.g., First Aid & CPR" required>
+    </div>
+
+    <div class="form-group">
+        <label for="issuer">Issuer (Optional)</label>
+        <input type="text" name="issuer" id="issuer" placeholder="e.g., Red Cross">
+    </div>
+
+    <div class="form-group">
+        <label for="questions">Questions (one per line) *</label>
+        <textarea name="questions" id="questions" placeholder="What is your certification number?
+When did you complete the training?
+Where did you complete the training?" required></textarea>
+        <small style="color: #718096;">Enter each question on a new line</small>
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+        <button type="submit" class="btn btn-primary">Create Template</button>
+        <a href="{{ url_for('certifications.list_certifications') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Review Certification Requests{% endblock %}
+
+{% block content %}
+<h1>Certification Requests</h1>
+
+<div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+    <div class="card" style="flex: 1; text-align: center;">
+        <h3 style="color: #744210; margin-bottom: 0.5rem;">{{ reqs|selectattr('status', 'equalto', 'pending')|list|length }}</h3>
+        <p style="color: #718096;">Pending</p>
+    </div>
+    <div class="card" style="flex: 1; text-align: center;">
+        <h3 style="color: #22543d; margin-bottom: 0.5rem;">{{ reqs|selectattr('status', 'equalto', 'approved')|list|length }}</h3>
+        <p style="color: #718096;">Approved</p>
+    </div>
+    <div class="card" style="flex: 1; text-align: center;">
+        <h3 style="color: #742a2a; margin-bottom: 0.5rem;">{{ reqs|selectattr('status', 'equalto', 'rejected')|list|length }}</h3>
+        <p style="color: #718096;">Rejected</p>
+    </div>
+</div>
+
+{% if reqs %}
+    {% for r in reqs %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <div>
+                <h3 style="color: #667eea;">{{ r.cert_template.name }}</h3>
+                <p style="color: #718096;">
+                    <strong>Employee:</strong> {{ r.user.email }}<br>
+                    <strong>Issuer:</strong> {{ r.cert_template.issuer or 'N/A' }}<br>
+                    <strong>Completion Date:</strong> {{ r.requested_date }}<br>
+                    <strong>Submitted:</strong> {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+            </div>
+            <span class="badge badge-{{ r.status }}">{{ r.status|upper }}</span>
+        </div>
+
+        <h4 style="margin-bottom: 0.75rem; color: #4a5568;">Employee's Answers:</h4>
+        <div style="background: #f7fafc; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            {% for question, answer in r.answers.items() %}
+            <div style="margin-bottom: 0.75rem;">
+                <strong style="color: #4a5568;">{{ question }}</strong>
+                <p style="color: #718096; margin-top: 0.25rem;">{{ answer }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if r.status == "pending" %}
+        <div style="display: flex; gap: 1rem;">
+            <a href="{{ url_for('certifications.approve', req_id=r.id) }}" class="btn btn-success">✓ Approve</a>
+            <a href="{{ url_for('certifications.reject', req_id=r.id) }}" class="btn btn-danger">✗ Reject</a>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p style="text-align: center; color: #718096; margin: 2rem 0;">
+            No certification requests yet.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}

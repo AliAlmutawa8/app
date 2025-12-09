@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Home - HR Certification System{% endblock %}
+
+{% block content %}
+<h1>Welcome to HR Certification System</h1>
+
+{% if current_user.role == "hr" %}
+    <h2>Quick Actions</h2>
+    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+        <a href="{{ url_for('certifications.new_certification') }}" class="btn btn-primary">➕ Add Certification Template</a>
+        <a href="{{ url_for('employees.add_employee') }}" class="btn btn-primary">Add Employee</a>
+        <a href="{{ url_for('certifications.review_requests') }}" class="btn btn-secondary"> Review Requests</a>
+    </div>
+
+    <h2>Employees ({{ employees|length }})</h2>
+    {% if employees %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Certifications</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.certifications|length }}</td>
+                    <td>{{ emp.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <a href="{{ url_for('employees.view_employee', employee_id=emp.id) }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No employees yet.</p>
+    {% endif %}
+{% else %}
+    <h2>Your Certifications</h2>
+    {% if certifications %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Certification</th>
+                    <th>Issuer</th>
+                    <th>Issue Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cert in certifications %}
+                <tr>
+                    <td>{{ cert.name }}</td>
+                    <td>{{ cert.issuer or 'N/A' }}</td>
+                    <td>{{ cert.issue_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You don't have any certifications yet.</p>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('certifications.list_certifications') }}" class="btn btn-primary">Browse Available Certifications</a>
+    </div>
+{% endif %}
+{% endblock %}

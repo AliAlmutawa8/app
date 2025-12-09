@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Certifications{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Certification Templates</h1>
+    {% if current_user.role == "hr" %}
+        <a href="{{ url_for('certifications.new_certification') }}" class="btn btn-primary">➕ Add Template</a>
+    {% endif %}
+</div>
+
+{% if templates %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+        {% for template in templates %}
+        <div class="card">
+            <h3 style="color: #667eea; margin-bottom: 0.5rem;">{{ template.name }}</h3>
+            <p style="color: #718096; margin-bottom: 1rem;">
+                <strong>Issuer:</strong> {{ template.issuer or 'N/A' }}
+            </p>
+            <p style="color: #718096; margin-bottom: 1rem;">
+                <strong>Questions:</strong> {{ template.questions|length }}
+            </p>
+            {% if current_user.role == "employee" %}
+                <a href="{{ url_for('certifications.request_cert', template_id=template.id) }}" class="btn btn-primary" style="width: 100%;">Request Certification</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No certification templates available yet.</p>
+    {% if current_user.role == "hr" %}
+        <a href="{{ url_for('certifications.new_certification') }}" class="btn btn-primary">Create First Template</a>
+    {% endif %}
+{% endif %}
+{% endblock %}

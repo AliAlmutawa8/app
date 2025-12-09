@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Employees</h1>
+    <a href="{{ url_for('employees.add_employee') }}" class="btn btn-primary">➕ Add Employee</a>
+</div>
+
+{% if employees %}
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Certifications</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.certifications|length }}</td>
+                <td>{{ emp.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <a href="{{ url_for('employees.view_employee', employee_id=emp.id) }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">View Details</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No employees yet.</p>
+{% endif %}
+{% endblock %}
